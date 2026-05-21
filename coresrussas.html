@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cores em Russo - Vocabulário Completo</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 50px; animation: fadeIn 1s ease-out; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px; }
+        p { opacity: 0.8; margin-bottom: 20px; }
+
+        .grid-cores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card-cor {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .card-cor:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .amostra {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+        }
+
+        .russo { font-size: 1.2rem; font-weight: 700; color: #4cc9f0; margin-bottom: 5px; }
+        .traducao { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+        .pronuncia { font-size: 0.8rem; margin-top: 10px; font-style: italic; color: #ff4d6d; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; transition: 0.3s; }
+        .back-btn:hover { opacity: 1; color: #e63946; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="russo2.html" class="back-btn">← Voltar ao Sumário</a>
+
+    <div class="header">
+        <h1>Cores em Russo</h1>
+        <p>Clique no card para ouvir a pronúncia russa.</p>
+    </div>
+
+    <div class="grid-cores">
+        <!-- Vermelho -->
+        <div class="card-cor" onclick="falar('Красный')" style="animation-delay: 0.1s;">
+            <div class="amostra" style="background-color: #ff0000;"></div>
+            <div class="russo">Красный</div>
+            <div class="traducao">Vermelho</div>
+            <div class="pronuncia">Krásniy</div>
+        </div>
+
+        <!-- Azul Escuro -->
+        <div class="card-cor" onclick="falar('Синий')" style="animation-delay: 0.2s;">
+            <div class="amostra" style="background-color: #0000ff;"></div>
+            <div class="russo">Синий</div>
+            <div class="traducao">Azul</div>
+            <div class="pronuncia">Síniy</div>
+        </div>
+
+        <!-- Verde -->
+        <div class="card-cor" onclick="falar('Зелёный')" style="animation-delay: 0.3s;">
+            <div class="amostra" style="background-color: #00ff00;"></div>
+            <div class="russo">Зелёный</div>
+            <div class="traducao">Verde</div>
+            <div class="pronuncia">Zilyóniy</div>
+        </div>
+
+        <!-- Amarelo -->
+        <div class="card-cor" onclick="falar('Жёлтый')" style="animation-delay: 0.4s;">
+            <div class="amostra" style="background-color: #ffff00;"></div>
+            <div class="russo">Жёлтый</div>
+            <div class="traducao">Amarelo</div>
+            <div class="pronuncia">Jóltiy</div>
+        </div>
+
+        <!-- Laranja -->
+        <div class="card-cor" onclick="falar('Оранжевый')" style="animation-delay: 0.5s;">
+            <div class="amostra" style="background-color: #ff8c00;"></div>
+            <div class="russo">Оранжевый</div>
+            <div class="traducao">Laranja</div>
+            <div class="pronuncia">Aránjeviy</div>
+        </div>
+
+        <!-- Rosa -->
+        <div class="card-cor" onclick="falar('Розовый')" style="animation-delay: 0.6s;">
+            <div class="amostra" style="background-color: #ff69b4;"></div>
+            <div class="russo">Розовый</div>
+            <div class="traducao">Rosa</div>
+            <div class="pronuncia">Rózoviy</div>
+        </div>
+
+        <!-- Roxo -->
+        <div class="card-cor" onclick="falar('Фиолетовый')" style="animation-delay: 0.7s;">
+            <div class="amostra" style="background-color: #8a2be2;"></div>
+            <div class="russo">Фиолетовый</div>
+            <div class="traducao">Roxo</div>
+            <div class="pronuncia">Fialyétoviy</div>
+        </div>
+
+        <!-- Marrom -->
+        <div class="card-cor" onclick="falar('Коричневый')" style="animation-delay: 0.8s;">
+            <div class="amostra" style="background-color: #8b4513;"></div>
+            <div class="russo">Коричневый</div>
+            <div class="traducao">Marrom</div>
+            <div class="pronuncia">Karítchniviy</div>
+        </div>
+
+        <!-- Cinza -->
+        <div class="card-cor" onclick="falar('Серый')" style="animation-delay: 0.9s;">
+            <div class="amostra" style="background-color: #808080;"></div>
+            <div class="russo">Серый</div>
+            <div class="traducao">Cinza</div>
+            <div class="pronuncia">Syériy</div>
+        </div>
+
+        <!-- Preto -->
+        <div class="card-cor" onclick="falar('Чёрный')" style="animation-delay: 1.0s;">
+            <div class="amostra" style="background-color: #000000;"></div>
+            <div class="russo">Чёрный</div>
+            <div class="traducao">Preto</div>
+            <div class="pronuncia">Tchyórniy</div>
+        </div>
+
+        <!-- Branco -->
+        <div class="card-cor" onclick="falar('Белый')" style="animation-delay: 1.1s;">
+            <div class="amostra" style="background-color: #ffffff;"></div>
+            <div class="russo">Белый</div>
+            <div class="traducao">Branco</div>
+            <div class="pronuncia">Byéliy</div>
+        </div>
+
+        <!-- Azul Claro (Celeste) -->
+        <div class="card-cor" onclick="falar('Голубой')" style="animation-delay: 1.2s;">
+            <div class="amostra" style="background-color: #87ceeb;"></div>
+            <div class="russo">Голубой</div>
+            <div class="traducao">Celeste</div>
+            <div class="pronuncia">Galubóy</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function falar(texto) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(texto);
+        msg.lang = 'ru-RU';
+        msg.rate = 0.8;
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+<br>
+<br>
+<div style="text-align: center;">
+    <a href="frasesrussas.html" style="
+        text-decoration: none;
+        color: #145faa; 
+        background-color: transparent; 
+        border: 2px solid #1d5a97; 
+        padding: 15px 30px; 
+        border-radius: 12px; 
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;">
+       Pronto para as frases básicas?
+    </a>
+</body>
+</html>

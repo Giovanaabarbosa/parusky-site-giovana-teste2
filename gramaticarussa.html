@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gramática Russa Completa - Guia A1</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 50px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: #4cc9f0; margin-bottom: 10px; }
+        
+        /* Cards de Explicação */
+        .section-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        h2 { color: #e63946; margin-bottom: 20px; border-bottom: 2px solid #4cc9f0; display: inline-block; }
+        h3 { color: #4cc9f0; margin: 20px 0 10px; }
+
+        /* Tabelas */
+        .tabela-gramatica {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tabela-gramatica th, .tabela-gramatica td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tabela-gramatica th { background: #4cc9f0; color: #0f0c29; }
+
+        /* Destaques */
+        .obs {
+            background: rgba(230, 57, 70, 0.1);
+            border-left: 5px solid #e63946;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .exemplo { color: #4cc9f0; font-weight: bold; font-family: 'Courier New', monospace; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="russo2.html" class="back-btn">← Voltar ao Sumário</a>
+
+    <div class="header">
+        <h1>Gramática Russa</h1>
+        <p>O guia definitivo para entender a estrutura do idioma.</p>
+    </div>
+
+    <!-- 1. OS PRONOMES -->
+    <div class="section-card">
+        <h2>1. Pronomes Pessoais (Личные местоимения)</h2>
+        <p>Os pronomes são a base para conjugar verbos. No russo, não usamos o pronome "você" de forma única; existe a distinção entre informal e formal.</p>
+        
+        <table class="tabela-gramatica">
+            <tr><th>Russo</th><th>Pronúncia</th><th>Português</th></tr>
+            <tr><td>Я</td><td>Ya</td><td>Eu</td></tr>
+            <tr><td>Ты</td><td>Ty</td><td>Você (Informal/Singular)</td></tr>
+            <tr><td>Он / Она / Оно</td><td>On / Aná / Anó</td><td>Ele / Ela / Neutro</td></tr>
+            <tr><td>Мы</td><td>My</td><td>Nós</td></tr>
+            <tr><td>Вы</td><td>Vy</td><td>Vocês / Você (Formal)</td></tr>
+            <tr><td>Они</td><td>Aní</td><td>Eles / Elas</td></tr>
+        </table>
+    </div>
+
+    <!-- 2. OS CASOS (DECLINAÇÕES) -->
+    <div class="section-card">
+        <h2>2. O Sistema de Casos (Падежи)</h2>
+        <div class="obs">
+            <strong>Por que as terminações mudam?</strong> No Português, usamos preposições (de, para, com). No Russo, nós <strong>mudamos o final da palavra</strong> para indicar sua função na frase.
+        </div>
+        <p>Existem 6 casos principais. Veja como a palavra <b>"Amigo" (Друг - Drug)</b> muda:</p>
+        
+        <table class="tabela-gramatica">
+            <tr><th>Caso</th><th>Função</th><th>Exemplo</th></tr>
+            <tr><td>Nominativo</td><td>Sujeito (Quem faz?)</td><td>Друг (Amigo)</td></tr>
+            <tr><td>Genitivo</td><td>Posse/Ausência (De quem?)</td><td>Друг<b>а</b> (Do amigo)</td></tr>
+            <tr><td>Dativo</td><td>Destino (Para quem?)</td><td>Друг<b>у</b> (Para o amigo)</td></tr>
+            <tr><td>Acusativo</td><td>Objeto Direto (O quê?)</td><td>Друг<b>а</b> (Vi o amigo)</td></tr>
+            <tr><td>Instrumental</td><td>Meio (Com quem/quê?)</td><td>Друг<b>ом</b> (Com o amigo)</td></tr>
+            <tr><td>Preposicional</td><td>Lugar (Sobre quem?)</td><td>Друг<b>е</b> (Sobre o amigo)</td></tr>
+        </table>
+    </div>
+
+    <!-- 3. VERBOS E CONJUGAÇÃO -->
+    <div class="section-card">
+        <h2>3. Conjugação de Verbos (Спряжение)</h2>
+        <p>Os verbos russos no infinitivo geralmente terminam em <b>-ТЬ</b>. Existem dois grupos de conjugação. Vamos usar o verbo <b>Trabalhar (Работать - Rabótat')</b>:</p>
+        
+        <div class="obs">
+            Para conjugar, removemos o <b>-ТЬ</b> e adicionamos a terminação do pronome:
+        </div>
+
+        <table class="tabela-gramatica">
+            <tr><td>Я работа<b>ю</b></td><td>Eu trabalho</td></tr>
+            <tr><td>Ты работа<b>ешь</b></td><td>Você trabalha</td></tr>
+            <tr><td>Он/Она работа<b>ет</b></td><td>Ele/Ela trabalha</td></tr>
+            <tr><td>Мы работа<b>ем</b></td><td>Nós trabalhamos</td></tr>
+            <tr><td>Вы работа<b>ете</b></td><td>Vocês trabalham</td></tr>
+            <tr><td>Они работа<b>ют</b></td><td>Eles trabalham</td></tr>
+        </table>
+    </div>
+
+    <!-- 4. GÊNERO DAS PALAVRAS -->
+    <div class="section-card">
+        <h2>4. Masculino, Feminino ou Neutro?</h2>
+        <p>Diferente do português, você descobre o gênero olhando a <b>última letra</b> do substantivo:</p>
+        <ul>
+            <li><span class="exemplo">Masculino:</span> Termina em consoante ou "Й" (Ex: Пап<b>а</b> é exceção, mas Стол é masc).</li>
+            <li><span class="exemplo">Feminino:</span> Termina em <b>-А</b> ou <b>-Я</b> (Ex: Мам<b>а</b>, Книг<b>а</b>).</li>
+            <li><span class="exemplo">Neutro:</span> Termina em <b>-О</b> ou <b>-Е</b> (Ex: Окн<b>о</b> - Janela).</li>
+        </ul>
+    </div>
+
+    <!-- 5. FORMAÇÃO DE FRASES -->
+    <div class="section-card">
+        <h2>5. Como formar frases</h2>
+        <p>A ordem das palavras no Russo é muito flexível, mas a estrutura básica é <b>Sujeito + Verbo + Objeto</b>.</p>
+        <div class="obs">
+            <strong>Curiosidade:</strong> O verbo "SER/ESTAR" (sou, está) não é usado no presente! <br>
+            Português: "Eu sou um estudante" <br>
+            Russo: "Я студент" (Eu estudante).
+        </div>
+        <p>Exemplo de frase completa: <span class="exemplo">Я читаю книгу</span> (Eu leio o livro - Aqui 'Kniga' virou 'Knigu' por causa do Caso Acusativo!).</p>
+    </div>
+
+</div>
+
+<script>
+    // Mantendo a função de voz caso você queira adicionar cliques nos exemplos
+    function falar(texto) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(texto);
+        msg.lang = 'ru-RU';
+        msg.rate = 0.8;
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+<br>
+<br>
+<div class="container" style="margin-top: 50px; text-align: center;">
+    <div class="header">
+        <h2>Desafio dos Casos (Падежи)</h2>
+        <p>Escolha a terminação correta para completar a frase.</p>
+    </div>
+
+    <div class="card-num" style="max-width: 500px; margin: 0 auto; opacity: 1; min-height: 250px; display: flex; flex-direction: column; justify-content: center;">
+        <div id="pergunta-caso" style="font-size: 1.4rem; margin-bottom: 20px;">
+            Frase: <b>Я вижу ... (Мама)</b> <br>
+            <small>(Eu vejo a mãe - Caso Acusativo)</small>
+        </div>
+        
+        <div id="opcoes-caso" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <!-- Botões gerados via JS -->
+        </div>
+        
+        <div id="feedback-caso" style="margin-top: 20px; font-weight: bold; min-height: 24px;"></div>
+    </div>
+</div>
+
+<script>
+    const perguntasCasos = [
+        { frase: "Я вижу ... (Мама)", opcoes: ["Маму", "Маме"], certa: 0, ru: "Я вижу маму" },
+        { frase: "Книга ... (Иван)", opcoes: ["Ивану", "Ивана"], certa: 1, ru: "Книга Ивана" },
+        { frase: "Я иду к ... (Друг)", opcoes: ["Другу", "Другом"], certa: 0, ru: "Я иду к другу" },
+        { frase: "Я пишу ... (Ручка)", opcoes: ["Ручку", "Ручкой"], certa: 1, ru: "Я пишу ручкой" }
+    ];
+
+    let indexCaso = 0;
+
+    function carregarJogoCaso() {
+        const p = perguntasCasos[indexCaso];
+        document.getElementById('pergunta-caso').innerHTML = `${p.frase}<br><small>(${p.ru})</small>`;
+        const containerOpcoes = document.getElementById('opcoes-caso');
+        containerOpcoes.innerHTML = '';
+        document.getElementById('feedback-caso').innerText = '';
+
+        p.opcoes.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.style = "padding: 10px; border-radius: 10px; border: 1px solid #4cc9f0; background: rgba(255,255,255,0.1); color: white; cursor: pointer;";
+            btn.onclick = () => verificarCaso(i);
+            containerOpcoes.appendChild(btn);
+        });
+    }
+
+    function verificarCaso(escolha) {
+        const p = perguntasCasos[indexCaso];
+        const feedback = document.getElementById('feedback-caso');
+        if (escolha === p.certa) {
+            feedback.innerText = "✅ Correto!";
+            feedback.style.color = "#4cc9f0";
+            falar(p.ru);
+            setTimeout(() => {
+                indexCaso = (indexCaso + 1) % perguntasCasos.length;
+                carregarJogoCaso();
+            }, 1500);
+        } else {
+            feedback.innerText = "❌ Tente novamente!";
+            feedback.style.color = "#e63946";
+        }
+    }
+    carregarJogoCaso();
+</script>
+<br>
+<br>
+<!-- JOGO DE CONJUGAÇÃO - COLAR NO BODY -->
+<div class="container" style="margin-top: 80px; text-align: center; padding-bottom: 100px;">
+    <div class="header">
+        <h2>Mestre da Conjugação</h2>
+        <p>Arraste mentalmente ou clique no par correto: Pronome + Verbo</p>
+    </div>
+
+    <div class="card-num" style="max-width: 500px; margin: 0 auto; opacity: 1; background: rgba(76, 201, 240, 0.05);">
+        <div style="font-size: 1.2rem; margin-bottom: 15px;">Verbo: <b>Читать</b> (Ler)</div>
+        <div id="area-conjugacao" style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+            <div style="font-size: 2rem; font-weight: bold; color: #4cc9f0;" id="pronome-atual">Я (Eu)</div>
+            
+            <div id="opcoes-verbo" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                <!-- Opções aqui -->
+            </div>
+        </div>
+        <div id="feedback-verbo" style="margin-top: 20px; font-weight: bold; min-height: 24px;"></div>
+    </div>
+</div>
+
+<script>
+    const conjugacoes = [
+        { pronome: "Я", correto: "читаю", todas: ["читаю", "читаешь", "читает"] },
+        { pronome: "Ты", correto: "читаешь", todas: ["читаю", "читаешь", "читаете"] },
+        { pronome: "Мы", correto: "читаем", todas: ["читают", "читаем", "читает"] },
+        { pronome: "Они", correto: "читают", todas: ["читает", "читаешь", "читают"] }
+    ];
+
+    let indexVerbo = 0;
+
+    function carregarJogoVerbo() {
+        const c = conjugacoes[indexVerbo];
+        document.getElementById('pronome-atual').innerText = c.pronome;
+        const container = document.getElementById('opcoes-verbo');
+        container.innerHTML = '';
+        document.getElementById('feedback-verbo').innerText = '';
+
+        c.todas.forEach(verbo => {
+            const btn = document.createElement('button');
+            btn.innerText = verbo;
+            btn.style = "padding: 12px 20px; border-radius: 15px; border: none; background: #e63946; color: white; font-weight: bold; cursor: pointer;";
+            btn.onclick = () => {
+                if(verbo === c.correto) {
+                    document.getElementById('feedback-verbo').innerText = "✨ Perfeito!";
+                    document.getElementById('feedback-verbo').style.color = "#4cc9f0";
+                    falar(c.pronome + " " + c.correto);
+                    setTimeout(() => {
+                        indexVerbo = (indexVerbo + 1) % conjugacoes.length;
+                        carregarJogoVerbo();
+                    }, 1200);
+                } else {
+                    document.getElementById('feedback-verbo').innerText = "Tente outra terminação...";
+                    document.getElementById('feedback-verbo').style.color = "#ff4d6d";
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+    carregarJogoVerbo();
+</script>
+<div style="text-align: center;">
+    <a href="acentos.html" style="
+        text-decoration: none;
+        color: #145faa; 
+        background-color: transparent; 
+        border: 2px solid #1d5a97; 
+        padding: 15px 30px; 
+        border-radius: 12px; 
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;">
+       Agora vamos para a acentuação.
+    </a>
+</body>
+</html>

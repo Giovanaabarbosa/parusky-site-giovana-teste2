@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfabeto Cirílico Completo</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 40px; animation: fadeIn 1s ease-out; }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 10px; color: #fff; }
+
+        .grid-alfabeto {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .card-letra {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease-out forwards;
+            transition: all 0.3s ease;
+        }
+
+        .card-letra:hover {
+            background: rgba(230, 57, 70, 0.2);
+            border-color: #e63946;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .letra-russa { font-size: 2.5rem; font-weight: 700; display: block; color: #e63946; margin-bottom: 5px; }
+        .letra-pt { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #4cc9f0; }
+        .exemplo { font-size: 0.8rem; opacity: 0.7; margin-top: 8px; font-style: italic; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; transition: 0.3s; }
+        .back-btn:hover { opacity: 1; color: #e63946; }
+
+        /* Gerador de Cascata: Adiciona 0.05s de atraso para cada um dos 33 cards */
+        .card-letra:nth-child(1)  { animation-delay: 0.05s; } .card-letra:nth-child(2)  { animation-delay: 0.10s; }
+        .card-letra:nth-child(3)  { animation-delay: 0.15s; } .card-letra:nth-child(4)  { animation-delay: 0.20s; }
+        .card-letra:nth-child(5)  { animation-delay: 0.25s; } .card-letra:nth-child(6)  { animation-delay: 0.30s; }
+        .card-letra:nth-child(7)  { animation-delay: 0.35s; } .card-letra:nth-child(8)  { animation-delay: 0.40s; }
+        .card-letra:nth-child(9)  { animation-delay: 0.45s; } .card-letra:nth-child(10) { animation-delay: 0.50s; }
+        .card-letra:nth-child(11) { animation-delay: 0.55s; } .card-letra:nth-child(12) { animation-delay: 0.60s; }
+        .card-letra:nth-child(13) { animation-delay: 0.65s; } .card-letra:nth-child(14) { animation-delay: 0.70s; }
+        .card-letra:nth-child(15) { animation-delay: 0.75s; } .card-letra:nth-child(16) { animation-delay: 0.80s; }
+        .card-letra:nth-child(17) { animation-delay: 0.85s; } .card-letra:nth-child(18) { animation-delay: 0.90s; }
+        .card-letra:nth-child(19) { animation-delay: 0.95s; } .card-letra:nth-child(20) { animation-delay: 1.00s; }
+        .card-letra:nth-child(21) { animation-delay: 1.05s; } .card-letra:nth-child(22) { animation-delay: 1.10s; }
+        .card-letra:nth-child(23) { animation-delay: 1.15s; } .card-letra:nth-child(24) { animation-delay: 1.20s; }
+        .card-letra:nth-child(25) { animation-delay: 1.25s; } .card-letra:nth-child(26) { animation-delay: 1.30s; }
+        .card-letra:nth-child(27) { animation-delay: 1.35s; } .card-letra:nth-child(28) { animation-delay: 1.40s; }
+        .card-letra:nth-child(29) { animation-delay: 1.45s; } .card-letra:nth-child(30) { animation-delay: 1.50s; }
+        .card-letra:nth-child(31) { animation-delay: 1.55s; } .card-letra:nth-child(32) { animation-delay: 1.60s; }
+        .card-letra:nth-child(33) { animation-delay: 1.65s; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="russo2.html" class="back-btn">← Voltar para o Sumário</a>
+
+        <div class="header">
+            <h1>Alfabeto Cirílico</h1>
+            <p>As 33 chaves para abrir o mundo russo.</p>
+        </div>
+
+        <div class="grid-alfabeto">
+            <!-- Vogais e Consoantes -->
+          <div class="grid-alfabeto">
+    <!-- Exemplo das primeiras letras (aplique o onclick em todas as 33) -->
+    <div class="card-letra" style="animation-delay: 0.1s" onclick="tocarSom('А')"><span class="letra-russa">А а</span><div class="letra-pt">A</div><div class="exemplo">Amor</div></div>
+        <div class="card-letra" style="animation-delay: 0.1s" onclick="tocarSom('Б')"><span class="letra-russa">Б б</span><div class="letra-pt">B</div><div class="exemplo">Bola</div></div>
+        <div class="card-letra" style="animation-delay: 0.2s" onclick="tocarSom('В')"><span class="letra-russa">В в</span><div class="letra-pt">V</div><div class="exemplo">Vida</div></div>
+        <div class="card-letra" style="animation-delay: 0.2s" onclick="tocarSom('Г')"><span class="letra-russa">Г г</span><div class="letra-pt">G</div><div class="exemplo">Gato</div></div>
+        <div class="card-letra" style="animation-delay: 0.3s" onclick="tocarSom('Д')"><span class="letra-russa">Д д</span><div class="letra-pt">D</div><div class="exemplo">Dado</div></div>
+        <div class="card-letra" style="animation-delay: 0.3s" onclick="tocarSom('Е')"><span class="letra-russa">Е е</span><div class="letra-pt">Iê</div><div class="exemplo">Iêmen</div></div>
+        <div class="card-letra" style="animation-delay: 0.4s" onclick="tocarSom('Ё')"><span class="letra-russa">Ё ё</span><div class="letra-pt">Iô</div><div class="exemplo">Iogurte</div></div>
+        <div class="card-letra" style="animation-delay: 0.4s" onclick="tocarSom('Ж')"><span class="letra-russa">Ж ж</span><div class="letra-pt">J</div><div class="exemplo">Janela</div></div>
+        <div class="card-letra" style="animation-delay: 0.5s" onclick="tocarSom('З')"><span class="letra-russa">З з</span><div class="letra-pt">Z</div><div class="exemplo">Zebra</div></div>
+        <div class="card-letra" style="animation-delay: 0.5s" onclick="tocarSom('И')"><span class="letra-russa">И и</span><div class="letra-pt">I</div><div class="exemplo">Igreja</div></div>
+        <div class="card-letra" style="animation-delay: 0.6s" onclick="tocarSom('Й')"><span class="letra-russa">Й й</span><div class="letra-pt">I curto</div><div class="exemplo">Bo-i</div></div>
+        <div class="card-letra" style="animation-delay: 0.6s" onclick="tocarSom('К')"><span class="letra-russa">К к</span><div class="letra-pt">K</div><div class="exemplo">Casa</div></div>
+        <div class="card-letra" style="animation-delay: 0.7s" onclick="tocarSom('Л')"><span class="letra-russa">Л л</span><div class="letra-pt">L</div><div class="exemplo">Luz</div></div>
+        <div class="card-letra" style="animation-delay: 0.7s" onclick="tocarSom('М')"><span class="letra-russa">М м</span><div class="letra-pt">M</div><div class="exemplo">Mesa</div></div>
+        <div class="card-letra" style="animation-delay: 0.8s" onclick="tocarSom('Н')"><span class="letra-russa">Н н</span><div class="letra-pt">N</div><div class="exemplo">Navio</div></div>
+        <div class="card-letra" style="animation-delay: 0.8s" onclick="tocarSom('О')"><span class="letra-russa">О о</span><div class="letra-pt">O</div><div class="exemplo">Ovo</div></div>
+        <div class="card-letra" style="animation-delay: 0.9s" onclick="tocarSom('П')"><span class="letra-russa">П п</span><div class="letra-pt">P</div><div class="exemplo">Pai</div></div>
+        <div class="card-letra" style="animation-delay: 0.9s" onclick="tocarSom('Р')"><span class="letra-russa">Р р</span><div class="letra-pt">R</div><div class="exemplo">Caro (vibrado)</div></div>
+        <div class="card-letra" style="animation-delay: 1.0s" onclick="tocarSom('С')"><span class="letra-russa">С с</span><div class="letra-pt">S</div><div class="exemplo">Sapo</div></div>
+        <div class="card-letra" style="animation-delay: 1.0s" onclick="tocarSom('Т')"><span class="letra-russa">Т т</span><div class="letra-pt">T</div><div class="exemplo">Tudo</div></div>
+        <div class="card-letra" style="animation-delay: 1.1s" onclick="tocarSom('У')"><span class="letra-russa">У у</span><div class="letra-pt">U</div><div class="exemplo">Uva</div></div>
+        <div class="card-letra" style="animation-delay: 1.1s" onclick="tocarSom('Ф')"><span class="letra-russa">Ф ф</span><div class="letra-pt">F</div><div class="exemplo">Faca</div></div>
+        <div class="card-letra" style="animation-delay: 1.2s" onclick="tocarSom('Х')"><span class="letra-russa">Х х</span><div class="letra-pt">Kh</div><div class="exemplo">Ra-rr-o</div></div>
+        <div class="card-letra" style="animation-delay: 1.2s" onclick="tocarSom('Ц')"><span class="letra-russa">Ц ц</span><div class="letra-pt">Ts</div><div class="exemplo">Pizza</div></div>
+        <div class="card-letra" style="animation-delay: 1.3s" onclick="tocarSom('Ч')"><span class="letra-russa">Ч ч</span><div class="letra-pt">Tch</div><div class="exemplo">Tchau</div></div>
+        <div class="card-letra" style="animation-delay: 1.3s" onclick="tocarSom('Ш')"><span class="letra-russa">Ш ш</span><div class="letra-pt">Ch</div><div class="exemplo">Chá</div></div>
+        <div class="card-letra" style="animation-delay: 1.4s" onclick="tocarSom('Щ')"><span class="letra-russa">Щ щ</span><div class="letra-pt">Sch</div><div class="exemplo">Peixe</div></div>
+        <div class="card-letra" style="animation-delay: 1.4s" onclick="tocarSom('Ъ')"><span class="letra-russa">Ъ ъ</span><div class="letra-pt">Duro</div><div class="exemplo">(Pausa)</div></div>
+        <div class="card-letra" style="animation-delay: 1.5s" onclick="tocarSom('Ы')"><span class="letra-russa">Ы ы</span><div class="letra-pt">I Profundo</div><div class="exemplo">Garganta</div></div>
+        <div class="card-letra" style="animation-delay: 1.5s" onclick="tocarSom('Ь')"><span class="letra-russa">Ь ь</span><div class="letra-pt">Suave</div><div class="exemplo">(Suaviza)</div></div>
+        <div class="card-letra" style="animation-delay: 1.6s" onclick="tocarSom('Э')"><span class="letra-russa">Э э</span><div class="letra-pt">É</div><div class="exemplo">Época</div></div>
+        <div class="card-letra" style="animation-delay: 1.6s" onclick="tocarSom('Ю')"><span class="letra-russa">Ю ю</span><div class="letra-pt">Iu</div><div class="exemplo">Iugoslávia</div></div>
+        <div class="card-letra" style="animation-delay: 1.7s" onclick="tocarSom('Я')"><span class="letra-russa">Я я</span><div class="letra-pt">Ia</div><div class="exemplo">Iate</div></div>
+        </div>
+    </div>
+<script>
+    function tocarSom(letra) {
+        // Cria um objeto de fala
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = letra;
+        msg.lang = 'ru-RU'; // Define o idioma como Russo
+        msg.rate = 0.8;      // Velocidade um pouco mais lenta para facilitar o aprendizado
+        
+        // Executa o som
+        window.speechSynthesis.speak(msg);
+        
+        // Feedback visual opcional: faz o card brilhar ao clicar
+        event.currentTarget.style.transform = "scale(1.1)";
+        setTimeout(() => {
+            event.target.closest('.card-letra').style.transform = "scale(1.02)";
+        }, 200);
+    }
+</script>
+<br>
+<br>
+<br>
+ <div style="text-align: center;">
+    <a href="fixandoalfabeto.html" style="
+        text-decoration: none;
+        color: #145faa; 
+        background-color: transparent; 
+        border: 2px solid #1d5a97; 
+        padding: 15px 30px; 
+        border-radius: 12px; 
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;">
+        Vamos treinar o alfabeto.
+    </a>
+</div>
+</body>
+</html>

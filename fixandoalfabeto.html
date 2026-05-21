@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio das 33 Letras - Russo</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; text-align: center; }
+
+        .header { margin-bottom: 30px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px; }
+        
+        .controls { margin-bottom: 40px; }
+        
+        .shuffle-btn {
+            background: #e63946;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .shuffle-btn:hover { background: #ff4d5a; transform: scale(1.05); }
+
+        /* Grid dos Flashcards */
+        #exercicios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            perspective: 1000px;
+        }
+
+        /* Estrutura do Flashcard */
+        .flashcard {
+            height: 220px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+        }
+
+        /* CLASSE QUE FAZ VIRAR */
+        .flashcard.virado { transform: rotateY(180deg); }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+        }
+
+        .frente { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(10px); }
+        .verso { background: #e63946; transform: rotateY(180deg); }
+
+        .letra-pergunta { font-size: 4rem; font-weight: 700; color: #e63946; }
+        .resposta-som { font-size: 2.5rem; font-weight: 700; color: white; }
+        .exemplo-som { font-size: 0.9rem; opacity: 0.9; margin-top: 10px; font-style: italic; }
+        .instrucao { font-size: 0.6rem; opacity: 0.4; margin-top: 15px; text-transform: uppercase; }
+
+        .back-btn { display: block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="russo2.html" class="back-btn">← Voltar ao Sumário</a>
+
+    <div class="header">
+        <h1>Desafio do Alfabeto</h1>
+        <p>Adivinhe o som e clique no card para ver a resposta.</p>
+    </div>
+
+    <div class="controls">
+        <button class="shuffle-btn" onclick="embaralharEGerar()">Embaralhar Cartões</button>
+    </div>
+
+    <div id="exercicios-container"></div>
+</div>
+
+<script>
+    const alfabeto = [
+        { r: 'А', p: 'A', ex: 'Amor' }, { r: 'Б', p: 'B', ex: 'Bola' },
+        { r: 'В', p: 'V', ex: 'Vida' }, { r: 'Г', p: 'G', ex: 'Gato' },
+        { r: 'Д', p: 'D', ex: 'Dado' }, { r: 'Е', p: 'IE', ex: 'Iêmen' },
+        { r: 'Ё', p: 'IÔ', ex: 'Iogurte' }, { r: 'Ж', p: 'J', ex: 'Janela' },
+        { r: 'З', p: 'Z', ex: 'Zebra' }, { r: 'И', p: 'I', ex: 'Igreja' },
+        { r: 'Й', p: 'I', ex: 'Bo-i' }, { r: 'К', p: 'K', ex: 'Casa' },
+        { r: 'Л', p: 'L', ex: 'Luz' }, { r: 'М', p: 'M', ex: 'Mesa' },
+        { r: 'Н', p: 'N', ex: 'Navio' }, { r: 'О', p: 'O', ex: 'Ovo' },
+        { r: 'П', p: 'P', ex: 'Pai' }, { r: 'Р', p: 'R', ex: 'R vibrante' },
+        { r: 'С', p: 'S', ex: 'Sapo' }, { r: 'Т', p: 'T', ex: 'Tudo' },
+        { r: 'У', p: 'U', ex: 'Uva' }, { r: 'Ф', p: 'F', ex: 'Faca' },
+        { r: 'Х', p: 'KH', ex: 'Rarr-o' }, { r: 'Ц', p: 'TS', ex: 'Pizza' },
+        { r: 'Ч', p: 'TCH', ex: 'Tchau' }, { r: 'Ш', p: 'CH', ex: 'Chá' },
+        { r: 'Щ', p: 'SCH', ex: 'Peixe' }, { r: 'Ъ', p: '-', ex: 'Sinal Duro' },
+        { r: 'Ы', p: 'I', ex: 'Gutural' }, { r: 'Ь', p: '-', ex: 'Sinal Brando' },
+        { r: 'Э', p: 'É', ex: 'Época' }, { r: 'Ю', p: 'IU', ex: 'Iugoslávia' },
+        { r: 'Я', p: 'IA', ex: 'Iate' }
+    ];
+
+    function gerarCards(lista) {
+        const container = document.getElementById('exercicios-container');
+        container.innerHTML = ''; // Limpa o container
+        
+        lista.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'flashcard';
+            // Efeito cascata na entrada
+            card.style.opacity = '0';
+            setTimeout(() => { card.style.opacity = '1'; }, index * 30);
+
+            card.onclick = function() { this.classList.toggle('virado'); };
+
+            card.innerHTML = `
+                <div class="face frente">
+                    <div class="letra-pergunta">${item.r}</div>
+                    <div class="instrucao">Clique para virar</div>
+                </div>
+                <div class="face verso">
+                    <div class="resposta-som">${item.p}</div>
+                    <div class="exemplo-som">Ex: ${item.ex}</div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function embaralharEGerar() {
+        const listaEmbaralhada = [...alfabeto].sort(() => Math.random() - 0.5);
+        gerarCards(listaEmbaralhada);
+    }
+
+    // Inicializa a página com a ordem normal
+    gerarCards(alfabeto);
+</script>
+<br>
+<br>
+<br>
+<div style="text-align: center;">
+    <a href="numerosrussos.html" style="
+        text-decoration: none;
+        color: #145faa; 
+        background-color: transparent; 
+        border: 2px solid #1d5a97; 
+        padding: 15px 30px; 
+        border-radius: 12px; 
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;">
+       Bora pros números?
+    </a>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frases Básicas em Russo - Nível A1</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 50px; animation: fadeIn 1s ease-out; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px; }
+        h2 { margin: 40px 0 20px; color: #4cc9f0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; border-left: 4px solid #e63946; padding-left: 15px; }
+
+        .grid-frases {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card-frase {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-frase:hover {
+            background: rgba(76, 201, 240, 0.1);
+            border-color: #4cc9f0;
+            transform: scale(1.03);
+        }
+
+        .russo { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+        .traducao { font-size: 1rem; color: #4cc9f0; font-weight: 400; }
+        .pronuncia { font-size: 0.85rem; margin-top: 10px; font-style: italic; opacity: 0.6; color: #ff4d6d; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; }
+        .back-btn:hover { opacity: 1; color: #e63946; }
+
+        .categoria-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="russo2.html" class="back-btn">← Voltar ao sumário;</a>
+
+    <div class="header">
+        <h1>Frases Essenciais (A1)</h1>
+        <p>Sobrevivência básica e cumprimentos no dia a dia.</p>
+    </div>
+
+    <h2> Cumprimentos</h2>
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Привет')" style="animation-delay: 0.1s;">
+            <div class="russo">Привет</div>
+            <div class="traducao">Oi (Informal)</div>
+            <div class="pronuncia">Privyét</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Здравствуйте')" style="animation-delay: 0.2s;">
+            <div class="russo">Здравствуйте</div>
+            <div class="traducao">Olá (Formal)</div>
+            <div class="pronuncia">Zdrástvuytye</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Как дела?')" style="animation-delay: 0.3s;">
+            <div class="russo">Как дела?</div>
+            <div class="traducao">Como vai você?</div>
+            <div class="pronuncia">Kak dyelá?</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Доброе утро')" style="animation-delay: 0.4s;">
+            <div class="russo">Доброе утро</div>
+            <div class="traducao">Bom dia</div>
+            <div class="pronuncia">Dóbraye útra</div>
+        </div>
+    </div>
+
+    <h2>Polidez e Educação</h2>
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Спасибо')" style="animation-delay: 0.5s;">
+            <div class="russo">Спасибо</div>
+            <div class="traducao">Obrigado(a)</div>
+            <div class="pronuncia">Spasíba</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Пожалуйста')" style="animation-delay: 0.6s;">
+            <div class="russo">Пожалуйста</div>
+            <div class="traducao">Por favor / De nada</div>
+            <div class="pronuncia">Pajáluysta</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Извините')" style="animation-delay: 0.7s;">
+            <div class="russo">Извините</div>
+            <div class="traducao">Desculpe / Com licença</div>
+            <div class="pronuncia">Izvinítye</div>
+        </div>
+    </div>
+
+    <h2> Sobrevivência</h2>
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Я не понимаю')" style="animation-delay: 0.8s;">
+            <div class="russo">Я не понимаю</div>
+            <div class="traducao">Eu não entendo</div>
+            <div class="pronuncia">Ya nye panimáyu</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Вы говорите по-английски?')" style="animation-delay: 0.9s;">
+            <div class="russo">Вы говорите по-английски?</div>
+            <div class="traducao">Você fala inglês?</div>
+            <div class="pronuncia">Vy gavarítye pa-anglíyski?</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('Меня зовут...')" style="animation-delay: 1.0s;">
+            <div class="russo">Меня зовут...</div>
+            <div class="traducao">Meu nome é...</div>
+            <div class="pronuncia">Minyá zavút...</div>
+        </div>
+
+        <div class="card-frase" onclick="falar('До свидания')" style="animation-delay: 1.1s;">
+            <div class="russo">До свидания</div>
+            <div class="traducao">Adeus / Tchau</div>
+            <div class="pronuncia">Da svidániya</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function falar(texto) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(texto);
+        msg.lang = 'ru-RU';
+        msg.rate = 0.8;
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+<div class="container">
+    <div class="header">
+        <h1>Семья (Família)</h1>
+        <p>Aprenda os nomes dos membros da família em russo.</p>
+    </div>
+
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Мама')" style="animation-delay: 0.1s;">
+            <div class="russo">Мама</div>
+            <div class="traducao">Mãe</div>
+            <div class="pronuncia">Máma</div>
+        </div>
+        <div class="card-frase" onclick="falar('Папа')" style="animation-delay: 0.2s;">
+            <div class="russo">Папа</div>
+            <div class="traducao">Pai</div>
+            <div class="pronuncia">Pápa</div>
+        </div>
+        <div class="card-frase" onclick="falar('Брат')" style="animation-delay: 0.3s;">
+            <div class="russo">Брат</div>
+            <div class="traducao">Irmão</div>
+            <div class="pronuncia">Brat</div>
+        </div>
+        <div class="card-frase" onclick="falar('Сестра')" style="animation-delay: 0.4s;">
+            <div class="russo">Сестра</div>
+            <div class="traducao">Irmã</div>
+            <div class="pronuncia">Sistrá</div>
+        </div>
+        <div class="card-frase" onclick="falar('Бабушка')" style="animation-delay: 0.5s;">
+            <div class="russo">Бабушка</div>
+            <div class="traducao">Avó</div>
+            <div class="pronuncia">Bábuchka</div>
+        </div>
+        <div class="card-frase" onclick="falar('Дедушка')" style="animation-delay: 0.6s;">
+            <div class="russo">Дедушка</div>
+            <div class="traducao">Avô</div>
+            <div class="pronuncia">Dyéduchka</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="container">
+    <div class="header">
+        <h1>Еда (Comida)</h1>
+    </div>
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Хлеб')" style="animation-delay: 0.1s;">
+            <div class="russo">Хлеб</div>
+            <div class="traducao">Pão</div>
+            <div class="pronuncia">Khlyeb</div>
+        </div>
+        <div class="card-frase" onclick="falar('Мясо')" style="animation-delay: 0.2s;">
+            <div class="russo">Мясо</div>
+            <div class="traducao">Carne</div>
+            <div class="pronuncia">Myása</div>
+        </div>
+        <div class="card-frase" onclick="falar('Рыба')" style="animation-delay: 0.3s;">
+            <div class="russo">Рыба</div>
+            <div class="traducao">Peixe</div>
+            <div class="pronuncia">Rýba</div>
+        </div>
+        <div class="card-frase" onclick="falar('Яблоко')" style="animation-delay: 0.4s;">
+            <div class="russo">Яблоко</div>
+            <div class="traducao">Maçã</div>
+            <div class="pronuncia">Yáblaka</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="container">
+    <div class="header">
+        <h1>Напитки (Bebidas)</h1>
+    </div>
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Вода')" style="animation-delay: 0.1s;">
+            <div class="russo">Вода</div>
+            <div class="traducao">Água</div>
+            <div class="pronuncia">Vadá</div>
+        </div>
+        <div class="card-frase" onclick="falar('Чай')" style="animation-delay: 0.2s;">
+            <div class="russo">Чай</div>
+            <div class="traducao">Chá</div>
+            <div class="pronuncia">Tchay</div>
+        </div>
+        <div class="card-frase" onclick="falar('Кофе')" style="animation-delay: 0.3s;">
+            <div class="russo">Кофе</div>
+            <div class="traducao">Café</div>
+            <div class="pronuncia">Kófye</div>
+        </div>
+        <div class="card-frase" onclick="falar('Молоко')" style="animation-delay: 0.4s;">
+            <div class="russo">Молоко</div>
+            <div class="traducao">Leite</div>
+            <div class="pronuncia">Malakó</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="container">
+    <div class="header">
+        <h1>Ежедневные фразы (Frases do Dia a Dia)</h1>
+    </div>
+    <div class="grid-frases">
+        <div class="card-frase" onclick="falar('Сколько это стоит?')" style="animation-delay: 0.1s;">
+            <div class="russo">Сколько это стоит?</div>
+            <div class="traducao">Quanto custa isso?</div>
+            <div class="pronuncia">Skól'ka éta stóit?</div>
+        </div>
+        <div class="card-frase" onclick="falar('Где туалет?')" style="animation-delay: 0.2s;">
+            <div class="russo">Где туалет?</div>
+            <div class="traducao">Onde fica o banheiro?</div>
+            <div class="pronuncia">Gdyé tualyét?</div>
+        </div>
+        <div class="card-frase" onclick="falar('Я хочу пить')" style="animation-delay: 0.3s;">
+            <div class="russo">Я хочу пить</div>
+            <div class="traducao">Eu quero beber</div>
+            <div class="pronuncia">Ya khatchú pit'</div>
+        </div>
+        <div class="card-frase" onclick="falar('Приятного аппетита')" style="animation-delay: 0.4s;">
+            <div class="russo">Приятного аппетита</div>
+            <div class="traducao">Bom apetite</div>
+            <div class="pronuncia">Priyátnava appitíta</div>
+        </div>
+    </div>
+</div>
+<div class="container" style="text-align: center; margin-top: 50px;">
+    <div class="header">
+        <h1>Desafio de Memória</h1>
+        <p>Tente adivinhar a tradução antes de clicar no card!</p>
+    </div>
+
+    <!-- Container do Card com efeito de clique -->
+    <div id="jogo-container" style="max-width: 350px; margin: 0 auto; cursor: pointer;">
+        <div id="flashcard" class="card-num" style="min-height: 250px; display: flex; flex-direction: column; justify-content: center; opacity: 1; transition: 0.3s; transform: none; width: 100%;" onclick="revelarResposta()">
+            
+            <!-- Estado Inicial: Português -->
+            <div id="frente-card">
+                <span class="pronuncia" style="display: block; margin-bottom: 10px;">Como se diz...</span>
+                <div class="russo" id="texto-pergunta" style="font-size: 1.8rem; color: #fff;">Obrigado</div>
+                <div style="font-size: 2rem; margin-top: 20px;">🤔</div>
+            </div>
+
+            <!-- Estado Revelado: Russo (Inicia escondido) -->
+            <div id="verso-card" style="display: none;">
+                <span class="pronuncia" style="display: block; margin-bottom: 10px;">Em Russo:</span>
+                <div class="russo" id="texto-resposta" style="font-size: 2rem; color: #4cc9f0;">Спасибо</div>
+                <div class="pronuncia" id="texto-pronuncia" style="font-size: 1.1rem; color: #e63946;">Spasíba</div>
+                <div style="font-size: 1.5rem; margin-top: 15px;">🔊</div>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <div style="margin-top: 30px; display: flex; gap: 10px; justify-content: center;">
+            <button onclick="event.stopPropagation(); proximaPergunta();" style="padding: 12px 25px; border-radius: 25px; border: none; background: #4cc9f0; color: #0f0c29; font-weight: bold; cursor: pointer;">
+                Próxima Frase →
+            </button>
+        </div>
+        
+        <p id="contador" style="margin-top: 15px; opacity: 0.6; font-size: 0.8rem;">Frase 1 de 10</p>
+    </div>
+</div>
+
+<script>
+    // Lista de frases para o jogo
+    const listaFrases = [
+        { pt: "Obrigado", ru: "Спасибо", pr: "Spasíba" },
+        { pt: "Oi (Informal)", ru: "Привет", pr: "Privyét" },
+        { pt: "Olá (Formal)", ru: "Здравствуйте", pr: "Zdrástvuytye" },
+        { pt: "Como vai?", ru: "Как дела?", pr: "Kak dyelá?" },
+        { pt: "Bom dia", ru: "Доброе утро", pr: "Dóbraye útra" },
+        { pt: "Eu não entendo", ru: "Я не понимаю", pr: "Ya nye panimáyu" },
+        { pt: "Quanto custa?", ru: "Сколько это стоит?", pr: "Skól'ka éta stóit?" },
+        { pt: "Onde fica o banheiro?", ru: "Где туалет?", pr: "Gdyé tualyét?" },
+        { pt: "Meu nome é...", ru: "Меня зовут...", pr: "Minyá zavút..." },
+        { pt: "Tchau / Adeus", ru: "До свидания", pr: "Da svidániya" }
+    ];
+
+    let indiceJogo = 0;
+    let respondido = false;
+
+    function revelarResposta() {
+        if (!respondido) {
+            document.getElementById('frente-card').style.display = 'none';
+            document.getElementById('verso-card').style.display = 'block';
+            document.getElementById('flashcard').style.background = 'rgba(76, 201, 240, 0.15)';
+            
+            // Usa a função falar que você já tem no código
+            falar(listaFrases[indiceJogo].ru);
+            respondido = true;
+        }
+    }
+
+    function proximaPergunta() {
+        respondido = false;
+        indiceJogo = (indiceJogo + 1) % listaFrases.length;
+        
+        // Reset visual do card
+        document.getElementById('frente-card').style.display = 'block';
+        document.getElementById('verso-card').style.display = 'none';
+        document.getElementById('flashcard').style.background = 'rgba(255, 255, 255, 0.05)';
+        
+        // Atualiza textos
+        document.getElementById('texto-pergunta').innerText = listaFrases[indiceJogo].pt;
+        document.getElementById('texto-resposta').innerText = listaFrases[indiceJogo].ru;
+        document.getElementById('texto-pronuncia').innerText = listaFrases[indiceJogo].pr;
+        document.getElementById('contador').innerText = `Frase ${indiceJogo + 1} de ${listaFrases.length}`;
+    }
+</script>
+<br>
+<br>
+<div style="text-align: center;">
+    <a href="gramaticarussa.html" style="
+        text-decoration: none;
+        color: #145faa; 
+        background-color: transparent; 
+        border: 2px solid #1d5a97; 
+        padding: 15px 30px; 
+        border-radius: 12px; 
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;">
+       Agora vamos para a gramática básica do idioma.
+    </a>
+</body>
+</html>

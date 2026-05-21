@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bora aprender russo A1?</title>
+    <style>
+        html {
+    scroll-behavior: smooth;
+}
+
+    </style>
+     <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 2;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.8;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #e63946;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background-color 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            background-color: #f1faee;
+            color: #1d3557;
+            transform: scale(1.05);
+        }
+
+        /* Efeito de Cascata de Letras */
+        .falling-letters {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .letter {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 1.5rem;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(230, 57, 70, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+        }
+    </style>
+</head>
+<body>
+     
+    <div class="falling-letters" id="cascade"></div>
+
+    <div class="container">
+        <h1>Привет!</h1>
+        <p class="subtitle">Domine o idioma russo com elegância e facilidade.</p>
+        <a href="russo2.html" class="cta-button">Começar Agora</a>
+    </div>
+
+    <script>
+        const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+        const cascadeContainer = document.getElementById('cascade');
+
+        function createLetter() {
+            const letter = document.createElement('div');
+            letter.classList.add('letter');
+            letter.innerText = letters[Math.floor(Math.random() * letters.length)];
+            
+            letter.style.left = Math.random() * 100 + 'vw';
+            letter.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            letter.style.opacity = Math.random() * 0.5;
+            letter.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+            cascadeContainer.appendChild(letter);
+
+           
+            setTimeout(() => {
+                letter.remove();
+            }, 10000);
+        }
+
+      
+        setInterval(createLetter, 200);
+    </script>
+</body>
+</html>

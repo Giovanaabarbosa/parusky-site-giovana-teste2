@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmes e Séries em Russo</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 50px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #e63946; }
+
+        /* Grid de Cards Quadrados Grandes */
+        .grid-filmes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-filme {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .card-filme:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: #4cc9f0;
+        }
+
+        /* Foto do Filme */
+        .capa-container {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* Mantém o card quadrado */
+            overflow: hidden;
+            background: #000;
+        }
+
+        .capa-filme {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Garante que a imagem preencha o quadrado */
+            transition: transform 0.5s ease;
+        }
+
+        .card-filme:hover .capa-filme {
+            transform: scale(1.1);
+        }
+
+        /* Informações */
+        .info-filme {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .titulo-link {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4cc9f0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .titulo-link:hover {
+            color: #e63946;
+        }
+
+        .subtitulo {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(230, 57, 70, 0.2);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: #e63946;
+            font-weight: 700;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="russo2.html" class="back-btn">← Voltar ao sumário</a>
+
+    <div class="header">
+        <h1>Cultura em Russo</h1>
+        <p>Filmes e séries clássicos e modernos para treinar o ouvido.</p>
+    </div>
+
+    <div class="grid-filmes">
+        <div class="card-filme" style="animation-delay: 0.1s;">
+            <div class="capa-container">
+                <img src="data:image/jpeg;base64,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" alt="Судьба человека" class="capa-filme">
+            </div>
+            <div class="info-filme">
+                <span class="tag">Música</span>
+                <a href="https://www.youtube.com" target="_blank" class="titulo-link">Полонила мене</a>
+                <p class="subtitulo">Me cativou</p>
+            </div>
+        </div>
+
+
+
+    
+        <div class="card-filme" style="animation-delay: 0.2s;">
+            <div class="capa-container">
+                <img src="data:image/jpeg;base64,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" alt="Эпидемия" class="capa-filme">
+            </div>
+            <div class="info-filme">
+                <span class="tag">Música</span>
+                <a href="https://youtu.be/cQ1TTPgJeSI?si=RziCc4Lq5DwVLvYn" target="_blank" class="titulo-link">Цілуй Мене</a>
+                <p class="subtitulo">Me beija.</p>
+            </div>
+        </div>
+
+
+
+        <!-- Filme 3: Brother (Brat) -->
+        <div class="card-filme" style="animation-delay: 0.3s;">
+            <div class="capa-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvNSlNsRFwXmkOhDXeqZFgbh1_hNkQp7sB_eiB57TiUEmjYBlCfJwILhy9Yb3y3rt70Y4dsbk4K89BMXY-gIRaAAwcTtHaDCHKhenE4nzlFw&s=10" alt="Брат" class="capa-filme">
+            </div>
+            <div class="info-filme">
+                <span class="tag">Música</span>
+                <a href="https://youtu.be/MBG3Gdt5OGs?si=VlkBX8bdeeRh38y_" target="_blank" class="titulo-link">Смерти Больше Нет</a>
+                <p class="subtitulo">A Morte Não Existe Mais</p>
+            </div>
+        </div>
+
+
+
+      
+        <div class="card-filme" style="animation-delay: 0.4s;">
+            <div class="capa-container">
+                <img src="data:image/webp;base64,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" alt="Лучше, чем люди" class="capa-filme">
+            </div>
+            <div class="info-filme">
+                <span class="tag">Música</span>
+                <a href="https://youtu.be/FP2hvJJt3-w" target="_blank" class="titulo-link">B последний раз</a>
+                <p class="subtitulo">Melhor do que pessoas</p>
+            </div>
+        </div>
+
+
+
+<div class="card-filme" style="animation-delay: 0.1s;">
+    <div class="capa-container">
+        <img src="https://i.ytimg.com/vi/gUPxjW7nOLE/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDa-SghlVyoa8GxK669bO7VZQmgCQ" class="capa-filme" alt="Coração de Cão">
+    </div>
+    <div class="info-filme">
+        <a href="https://youtu.be/gUPxjW7nOLE?si=DPj4bJBps8jndQyv" class="titulo-link">виртуальная любовь</a>
+        <p class="subtitulo">amor virtual</p>
+        <span class="tag">Música</span>
+    </div>
+</div>
+
+
+<div class="card-filme" style="animation-delay: 0.1s;">
+    <div class="capa-container">
+        <img src="https://i.ytimg.com/vi/75P0QGi3RO0/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAgCSKmndVSXlSLt9yiYeIAm9mnBA" class="capa-filme" alt="Coração de Cão">
+    </div>
+    <div class="info-filme">
+        <a href="https://youtu.be/75P0QGi3RO0?si=diAjKCVSrZuF6SJ6" class="titulo-link">Dark is the Night </a>
+        <p class="subtitulo">Noites escuras.</p>
+        <span class="tag">Música</span>
+    </div>
+</div>
+
+
+
+
+
+<div style="background: rgba(255, 255, 255, 0.1); border-left: 4px solid #e63946; padding: 15px; margin: 20px auto; max-width: 600px; text-align: center; border-radius: 8px;">
+    <p style="font-style: italic; color: #4cc9f0;">"Учиться, учиться и еще раз учиться."</p>
+    <p style="font-size: 0.9rem; margin-top: 5px;">(Estudar, estudar e estudar mais uma vez.)</p>
+</div>
+
+
+<div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; flex-wrap: wrap;">
+    <!-- Hora em Moscou -->
+    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; border: 1px solid #4cc9f0; min-width: 200px; text-align: center;">
+        <p style="font-size: 0.8rem; color: #4cc9f0;">🕒 Hora em Moscou</p>
+        <h2 id="clock" style="font-size: 1.5rem;">00:00:00</h2>
+    </div>
+
+   <!-- Seção: Arsenal do Estudante -->
+<div style="margin-top: 50px;">
+    <h2 style="font-family: 'Playfair Display', serif; color: #4cc9f0; text-align: center; margin-bottom: 30px;">🚀 Arsenal do Estudante</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        
+        <!-- App 1: Duolingo -->
+        <a href="https://www.duolingo.com" target="_blank" style="text-decoration: none; color: white;">
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(76, 201, 240, 0.3); transition: 0.3s; display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 2rem;">🦉</span>
+                <div>
+                    <strong style="display: block; color: #4cc9f0;">Duolingo</strong>
+                    <span style="font-size: 0.8rem; opacity: 0.7;">O clássico para vocabulário diário e gramática básica.</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- App 2: Anki -->
+        <a href="https://apps.ankiweb.net" target="_blank" style="text-decoration: none; color: white;">
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(230, 57, 70, 0.3); transition: 0.3s; display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 2rem;">🗂️</span>
+                <div>
+                    <strong style="display: block; color: #e63946;">Anki</strong>
+                    <span style="font-size: 0.8rem; opacity: 0.7;">Flashcards com repetição espaçada para memorizar o Cirílico.</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- App 3: Tandem -->
+        <a href="https://www.tandem.net" target="_blank" style="text-decoration: none; color: white;">
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(76, 201, 240, 0.3); transition: 0.3s; display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 2rem;">💬</span>
+                <div>
+                    <strong style="display: block; color: #4cc9f0;">Tandem</strong>
+                    <span style="font-size: 0.8rem; opacity: 0.7;">Fale com russos nativos que querem aprender português.</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- App 4: Yandex Translate -->
+        <a href="https://translate.yandex.com" target="_blank" style="text-decoration: none; color: white;">
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(230, 57, 70, 0.3); transition: 0.3s; display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 2rem;">🎯</span>
+                <div>
+                    <strong style="display: block; color: #e63946;">Yandex Translate</strong>
+                    <span style="font-size: 0.8rem; opacity: 0.7;">O melhor tradutor para Russo (superior ao Google).</span>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+<style>
+    /* Efeito de hover para os cards de apps */
+    div[style*="background: rgba(255, 255, 255, 0.05)"]:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: scale(1.02);
+        cursor: pointer;
+    }
+</style>
+
+
+
+</body>
+</html>

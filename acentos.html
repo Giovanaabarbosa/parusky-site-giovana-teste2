@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acentuação no Russo - Guia de Pronúncia</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 50px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #4cc9f0; }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h2 { color: #e63946; margin-bottom: 15px; font-size: 1.5rem; }
+        
+        .acento-box {
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #4cc9f0;
+        }
+
+        .grid-exemplos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card-exemplo {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card-exemplo:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.02); }
+
+        .russo { font-size: 1.4rem; font-weight: 700; color: #fff; }
+        .enfase { color: #e63946; text-decoration: underline; }
+        .traducao { font-size: 0.9rem; opacity: 0.7; display: block; }
+
+        .obs { font-size: 0.9rem; color: #4cc9f0; font-style: italic; margin-top: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: white; text-decoration: none; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="russo2.html" class="back-btn">← Voltar para Gramática</a>
+
+    <div class="header">
+        <h1>Acentuação e Fonética</h1>
+        <p>Entenda como o acento invisível muda tudo no Russo.</p>
+    </div>
+
+    <!-- 1. O CONCEITO -->
+    <div class="section-card">
+        <h2>1. O Acento Tônico (Ударение)</h2>
+        <p>No russo escrito do dia a dia (jornais, livros), <b>não existem acentos gráficos</b>. O acento só aparece em dicionários e livros para estudantes para indicar qual sílaba é forte.</p>
+        <div class="acento-box">
+            <strong>Regra de Ouro:</strong> Quando uma vogal não é acentuada, ela muda de som. A letra <b>O</b> é a que mais sofre: sem acento, ela soa como um <b>"A"</b> fraco.
+        </div>
+    </div>
+
+    <!-- 2. A LETRA Ё -->
+    <div class="section-card">
+        <h2>2. A única exceção: A letra Ё (Yo)</h2>
+        <p>A letra <b>Ё</b> é a única que sempre, obrigatoriamente, carrega o acento tônico da palavra. Se você vir um <b>Ё</b>, a sílaba forte é ali.</p>
+        <div class="grid-exemplos">
+            <div class="card-exemplo" onclick="falar('Ещё')">
+                <div class="russo">Ещ<span class="enfase">ё</span></div>
+                <span class="traducao">Ainda / Mais (Yech-yó)</span>
+            </div>
+            <div class="card-exemplo" onclick="falar('Ребёнок')">
+                <div class="russo">Реб<span class="enfase">ё</span>нок</div>
+                <span class="traducao">Criança (Ribi-ónak)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. REDUÇÃO DE VOGAIS -->
+    <div class="section-card">
+        <h2>3. O Efeito do "O" não acentuado</h2>
+        <p>Clique nos cards para ouvir a diferença gritante na letra <b>O</b>:</p>
+        <div class="grid-exemplos">
+            <div class="card-exemplo" onclick="falar('Хорошо')">
+                <div class="russo">Х<span style="color: #4cc9f0;">о</span>р<span style="color: #4cc9f0;">о</span>ш<span class="enfase">о</span></div>
+                <span class="traducao">Bom/Bem (Khara-chó)</span>
+                <p class="obs">Os dois primeiros 'O' soam como 'A'.</p>
+            </div>
+            <div class="card-exemplo" onclick="falar('Молоко')">
+                <div class="russo">М<span style="color: #4cc9f0;">о</span>л<span style="color: #4cc9f0;">о</span>к<span class="enfase">о</span></div>
+                <span class="traducao">Leite (Mala-kó)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ACENTO QUE MUDA O SENTIDO -->
+    <div class="section-card">
+        <h2>4. Homógrafos (Mesma escrita, sentido diferente)</h2>
+        <p>O lugar do acento pode mudar o significado da palavra inteira:</p>
+        <div class="grid-exemplos">
+            <div class="card-exemplo" onclick="falar('Замок')">
+                <div class="russo">З<span class="enfase">а</span>мок</div>
+                <span class="traducao">Castelo (Zámak)</span>
+            </div>
+            <div class="card-exemplo" onclick="falar('Замок')">
+                <div class="russo">Зам<span class="enfase">о</span>к</div>
+                <span class="traducao">Fechadura/Cadeado (Zamók)</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function falar(texto) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(texto);
+        msg.lang = 'ru-RU';
+        msg.rate = 0.7;
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+<br>
+<br>
+<div style="text-align: center;">
+    <a href="imersao.html" style="
+        text-decoration: none;
+        color: #145faa; 
+        background-color: transparent; 
+        border: 2px solid #1d5a97; 
+        padding: 15px 30px; 
+        border-radius: 12px; 
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;">
+      Agora vamos para a imersão.
+    </a>
+</body>
+</html>
